@@ -153,6 +153,6 @@ All contributions are welcome! See [CONTRIBUTING.md](https://github.com/torchbox
 
 Supported versions:
 
-- Python 3.12, 3.13, 3.14
-- Django 4.2, 5.2, 6.0
-- Wagtail 6.3 (LTS), 7.0 (LTS), 7.3
+- Python 3.12, 3.13, 3.14, 3.15
+- Django 5.2, 6.1, 6.2
+- Wagtail 7.4 (LTS), 8.0, 8.1
