@@ -12,6 +12,7 @@ source = src,.tox/py*/**/site-packages
 show_missing = True
 ignore_errors = True
 skip_covered = True
+skip_empty = True
 
 # Regexes for lines to exclude from consideration
 exclude_also =
