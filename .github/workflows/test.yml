@@ -20,7 +20,7 @@ env:
   TOX_TESTENV_PASSENV: FORCE_COLOR
   PIP_DISABLE_PIP_VERSION_CHECK: '1'
   PIP_NO_PYTHON_VERSION_WARNING: '1'
-  PYTHON_LATEST: '3.14'
+  PYTHON_LATEST: '3.15'
 
 jobs:
   test-sqlite:
@@ -154,6 +154,8 @@ jobs:
   coverage:
     name: Combine & check coverage.
     runs-on: ubuntu-latest
+    permissions:
+      code-quality: write # to push code quality data
     needs:
       - test-sqlite
       - test-postgres
@@ -193,6 +195,14 @@ jobs:
           python -Im coverage report
           echo "## Coverage summary" >> $GITHUB_STEP_SUMMARY
           python -Im coverage report --format=markdown >> $GITHUB_STEP_SUMMARY
+          python -Im coverage xml
+      - name: Upload coverage report
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/upload-code-coverage@2b21a77928be8d5168c2b9581a67f2adbebacc52  # v1.4.4
+        with:
+          file: coverage.xml
+          language: Python
+          label: Coverage
       - name: 📈 Upload HTML report
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
         with:
